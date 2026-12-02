@@ -365,6 +365,30 @@ body.ixg-subpage::before {
   min-height: 28px;
 }
 
+.event-full-card .event-logo-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 12px;
+  border-radius: 12px;
+  background: rgba(11, 11, 16, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  height: 44px;
+  max-width: 170px;
+}
+
+.event-full-card .event-logo-box.cxo-logo-pill {
+  background: rgba(255, 255, 255, 0.94);
+  border-color: rgba(255, 255, 255, 0.9);
+}
+
+.event-full-card .event-logo-box img {
+  max-height: 32px;
+  max-width: 100%;
+  width: auto;
+  object-fit: contain;
+}
+
 .event-full-card .edition-badge {
   background: rgba(196, 60, 101, 0.18);
   border: 1px solid rgba(255, 90, 141, 0.35);
