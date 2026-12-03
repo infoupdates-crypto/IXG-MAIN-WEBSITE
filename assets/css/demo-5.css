@@ -4124,24 +4124,27 @@ Footer 5 style
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(9, 10, 15, 0.65) 0%,
-    rgba(9, 10, 15, 0.25) 45%,
-    rgba(9, 10, 15, 0.88) 100%
-  );
+  background: rgba(9, 10, 15, 0.86);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: opacity 0.25s ease;
   z-index: 1;
   pointer-events: none;
 }
 
+.bl-hero-5 .bl-hero-content .bl-hero-project .hero-box:hover::before,
+.bl-hero-5 .bl-hero-content .bl-hero-project .hero-box.active::before {
+  opacity: 0;
+}
+
 .bl-hero-5 .bl-hero-content .bl-hero-project .hero-box:hover {
-  height: 300px;
+  height: 340px;
 }
 
 .bl-hero-5 .bl-hero-content .bl-hero-project .hero-box.active {
-  height: 300px;
+  height: 340px;
   opacity: 1;
-  border-color: rgba(255, 90, 141, 0.45);
+  border-color: rgba(255, 90, 141, 0.55);
 }
 
 .bl-hero-5 .bl-hero-content .bl-hero-project .hero-detail {
@@ -4162,6 +4165,14 @@ Footer 5 style
   -webkit-box-pack: justify;
   -ms-flex-pack: justify;
   justify-content: space-between;
+  transition: opacity 0.15s ease;
+}
+
+.bl-hero-5 .bl-hero-content .bl-hero-project .hero-box.active .hero-detail,
+.bl-hero-5 .bl-hero-content .bl-hero-project .hero-box:hover .hero-detail {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
 }
 
 .bl-hero-5 .bl-hero-content .bl-hero-project .hero-detail-top {
