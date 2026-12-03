@@ -5519,13 +5519,13 @@ Episode style
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  min-height: 500px;
+  min-height: 0;
   height: 100%;
   border-radius: 22px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: #0d0f18;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: linear-gradient(165deg, rgba(20, 22, 36, 0.96) 0%, rgba(10, 11, 18, 0.99) 100%);
   overflow: hidden;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
   transition: transform 0.45s cubic-bezier(0.25, 1, 0.5, 1),
     box-shadow 0.45s cubic-bezier(0.25, 1, 0.5, 1),
     border-color 0.45s ease;
@@ -5535,12 +5535,12 @@ Episode style
 
 .ixg-event-card:hover {
   transform: translateY(-9px);
-  border-color: rgba(255, 90, 141, 0.5);
+  border-color: rgba(255, 90, 141, 0.55);
   box-shadow: 0 24px 50px -10px rgba(0, 0, 0, 0.85),
-    0 0 35px rgba(196, 60, 101, 0.35);
+    0 0 36px rgba(196, 60, 101, 0.36);
 }
 
-/* Background image layer */
+/* Subtle ambient background blur layer */
 .ixg-event-card .card-bg-layer {
   position: absolute;
   top: 0;
@@ -5548,47 +5548,49 @@ Episode style
   width: 100%;
   height: 100%;
   background-size: cover;
-  background-position: center top;
-  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  background-position: center;
+  filter: blur(22px) saturate(1.25);
+  opacity: 0.24;
+  transform: scale(1.12);
+  transition: opacity 0.5s ease, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
   z-index: 1;
 }
 
 .ixg-event-card:hover .card-bg-layer {
-  transform: scale(1.08);
+  opacity: 0.34;
+  transform: scale(1.18);
 }
 
-/* Dark gradient overlay */
+/* Dark glass overlay */
 .ixg-event-card .card-overlay {
   position: absolute;
   inset: 0;
   background: linear-gradient(180deg,
-      rgba(9, 10, 15, 0.75) 0%,
-      rgba(9, 10, 15, 0.58) 35%,
-      rgba(9, 10, 15, 0.92) 75%,
-      rgba(9, 10, 15, 0.98) 100%);
+      rgba(12, 13, 22, 0.72) 0%,
+      rgba(10, 11, 18, 0.86) 55%,
+      rgba(9, 10, 15, 0.96) 100%);
   z-index: 2;
   transition: background 0.4s ease;
 }
 
 .ixg-event-card:hover .card-overlay {
   background: linear-gradient(180deg,
-      rgba(9, 10, 15, 0.65) 0%,
-      rgba(9, 10, 15, 0.48) 35%,
-      rgba(9, 10, 15, 0.88) 75%,
-      rgba(9, 10, 15, 0.98) 100%);
+      rgba(14, 15, 25, 0.64) 0%,
+      rgba(10, 11, 18, 0.82) 55%,
+      rgba(9, 10, 15, 0.95) 100%);
 }
 
 /* Ambient glow in card */
 .ixg-event-card .card-glow {
   position: absolute;
-  top: 0;
-  right: 0;
-  width: 260px;
-  height: 260px;
-  background: radial-gradient(circle, rgba(196, 60, 101, 0.28) 0%, transparent 70%);
+  top: -30px;
+  right: -30px;
+  width: 240px;
+  height: 240px;
+  background: radial-gradient(circle, rgba(255, 90, 141, 0.28) 0%, transparent 70%);
   pointer-events: none;
   z-index: 2;
-  opacity: 0.6;
+  opacity: 0.65;
   transition: opacity 0.5s ease;
 }
 
@@ -5622,8 +5624,9 @@ Episode style
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  gap: 14px;
   height: 100%;
-  padding: 24px;
+  padding: 18px;
 }
 
 /* Header Row */
@@ -5631,20 +5634,20 @@ Episode style
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
 }
 
 .event-logo-pill {
-  background: rgba(11, 11, 16, 0.72);
+  background: rgba(11, 11, 16, 0.78);
   backdrop-filter: blur(10px);
   border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 12px;
-  padding: 6px 14px;
-  height: 48px;
+  padding: 6px 13px;
+  height: 44px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  max-width: 180px;
+  max-width: 170px;
 }
 
 .event-logo-pill.cxo-logo-pill {
@@ -5653,7 +5656,7 @@ Episode style
 }
 
 .event-logo-pill img {
-  max-height: 34px;
+  max-height: 30px;
   max-width: 100%;
   width: auto;
   object-fit: contain;
@@ -5664,15 +5667,16 @@ Episode style
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 5px 12px;
+  padding: 5px 11px;
   border-radius: 50px;
-  background: rgba(196, 60, 101, 0.18);
-  border: 1px solid rgba(255, 90, 141, 0.4);
+  background: rgba(196, 60, 101, 0.2);
+  border: 1px solid rgba(255, 90, 141, 0.45);
   color: #ff6b98;
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 700;
   letter-spacing: 0.8px;
   text-transform: uppercase;
+  white-space: nowrap;
 }
 
 .pulse-dot {
@@ -5701,77 +5705,103 @@ Episode style
   }
 }
 
-/* Body Section */
-.card-body-section {
-  margin: 22px 0 16px;
-}
-
-.event-edition-tag {
-  display: inline-block;
-  font-size: 12px;
-  font-weight: 600;
-  color: #ebbf47;
-  text-transform: uppercase;
-  letter-spacing: 0.6px;
-  margin-bottom: 8px;
-}
-
-.event-card-title {
-  font-size: 1.15rem;
-  font-weight: 700;
-  line-height: 1.4;
-  color: #ffffff;
-  margin: 0;
-  transition: color 0.3s ease;
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
+/* Framed 2027 Banner Stage */
+.card-banner-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1152 / 942;
+  border-radius: 14px;
   overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: #060a1e;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+  transition: border-color 0.4s ease, box-shadow 0.4s ease;
 }
 
-.ixg-event-card:hover .event-card-title {
-  color: #ff8dae;
+.ixg-event-card:hover .card-banner-stage {
+  border-color: rgba(255, 90, 141, 0.42);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55), 0 0 20px rgba(196, 60, 101, 0.22);
+}
+
+.card-banner-stage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ixg-event-card:hover .card-banner-stage img {
+  transform: scale(1.045);
+}
+
+.card-banner-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0%, transparent 28%, rgba(6, 10, 30, 0.16) 100%);
+  pointer-events: none;
 }
 
 /* Footer Section */
 .card-footer-section {
   display: flex;
   flex-direction: column;
-  gap: 11px;
+  gap: 10px;
+}
+
+.event-meta-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 8px;
 }
 
 .event-detail-item {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  min-width: 0;
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.ixg-event-card:hover .event-detail-item {
+  background: rgba(255, 255, 255, 0.075);
+  border-color: rgba(255, 90, 141, 0.26);
 }
 
 .event-detail-icon {
-  width: 34px;
-  height: 34px;
-  min-width: 34px;
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  width: 28px;
+  height: 28px;
+  min-width: 28px;
+  border-radius: 8px;
+  background: rgba(196, 60, 101, 0.16);
+  border: 1px solid rgba(255, 90, 141, 0.28);
   color: #ff6b98;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 15px;
+  font-size: 13px;
   transition: all 0.3s ease;
 }
 
 .ixg-event-card:hover .event-detail-icon {
-  background: rgba(196, 60, 101, 0.2);
-  border-color: rgba(255, 90, 141, 0.35);
+  background: rgba(196, 60, 101, 0.28);
+  border-color: rgba(255, 90, 141, 0.45);
   color: #ffffff;
 }
 
 .event-detail-text {
-  font-size: 13.5px;
+  font-size: 12.5px;
   font-weight: 500;
   color: #e2e4ed;
-  line-height: 1.35;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .event-detail-text strong {
@@ -5780,14 +5810,13 @@ Episode style
 }
 
 .event-cta-bar {
-  margin-top: 6px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 10px 18px;
+  padding: 11px 16px;
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: linear-gradient(135deg, rgba(196, 60, 101, 0.18) 0%, rgba(255, 90, 141, 0.12) 100%);
+  border: 1px solid rgba(255, 90, 141, 0.35);
   color: #ffffff;
   font-size: 13px;
   font-weight: 600;
@@ -5798,7 +5827,7 @@ Episode style
   background: linear-gradient(135deg, #c43c65 0%, #ff5a8d 100%);
   border-color: transparent;
   color: #ffffff;
-  box-shadow: 0 4px 16px rgba(196, 60, 101, 0.4);
+  box-shadow: 0 6px 18px rgba(196, 60, 101, 0.45);
 }
 
 .event-cta-bar i {
@@ -5842,11 +5871,17 @@ Episode style
   }
 
   .ixg-event-card {
-    min-height: 460px;
+    min-height: 0;
   }
 
   .ixg-event-card .card-inner {
-    padding: 20px 18px;
+    padding: 16px;
+    gap: 12px;
+  }
+
+  .event-meta-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
   }
 }
 
