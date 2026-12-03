@@ -475,6 +475,185 @@ body.ixg-subpage::before {
   transform: translateY(-2px);
 }
 
+/* Showcase variant for 2027 Upcoming Event cards */
+.event-full-card.event-showcase-card {
+  padding: 0;
+  min-height: 515px;
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: radial-gradient(circle at 50% 0%, rgba(36, 22, 58, 0.72), #080b18 68%);
+  justify-content: flex-end;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.56);
+}
+
+.event-full-card.event-showcase-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(255, 90, 141, 0.58);
+  box-shadow: 0 24px 52px -10px rgba(0, 0, 0, 0.85), 0 0 34px rgba(196, 60, 101, 0.35);
+}
+
+.event-full-card.event-showcase-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.07), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.75s ease;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.event-full-card.event-showcase-card:hover::after {
+  left: 145%;
+}
+
+.event-full-card.event-showcase-card .event-card-bg {
+  top: 8px;
+  height: auto;
+  aspect-ratio: 1152 / 942;
+  opacity: 1;
+  filter: none;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 7%, #000 68%, transparent 98%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 7%, #000 68%, transparent 98%);
+  transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.event-full-card.event-showcase-card:hover .event-card-bg {
+  transform: scale(1.045);
+  opacity: 1;
+}
+
+.event-full-card.event-showcase-card .event-card-overlay {
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    transparent 48%,
+    rgba(8, 11, 24, 0.88) 62%,
+    #080b18 72%
+  );
+}
+
+.event-full-card.event-showcase-card .event-showcase-body {
+  padding: 20px 24px 24px;
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.event-full-card.event-showcase-card .showcase-kicker-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.event-full-card.event-showcase-card .showcase-kicker {
+  font-size: 11px;
+  font-weight: 700;
+  color: #ebbf47;
+  text-transform: uppercase;
+  letter-spacing: 0.9px;
+}
+
+.event-full-card.event-showcase-card .showcase-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  color: #4ade80;
+  background: rgba(46, 204, 113, 0.12);
+  border: 1px solid rgba(46, 204, 113, 0.32);
+  padding: 3px 9px;
+  border-radius: 50px;
+}
+
+.event-full-card.event-showcase-card .showcase-status .live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #4ade80;
+  box-shadow: 0 0 8px rgba(74, 222, 128, 0.85);
+}
+
+.event-full-card.event-showcase-card h3 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0;
+  min-height: 0;
+  line-height: 1.3;
+  transition: color 0.3s ease;
+}
+
+.event-full-card.event-showcase-card:hover h3 {
+  color: #ff8dae;
+}
+
+.event-full-card.event-showcase-card .showcase-divider {
+  width: 100%;
+  height: 1px;
+  margin: 4px 0;
+  background: linear-gradient(90deg, rgba(255, 90, 141, 0.45) 0%, rgba(255, 255, 255, 0.08) 65%, transparent 100%);
+}
+
+.event-full-card.event-showcase-card .showcase-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.event-full-card.event-showcase-card .showcase-meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13.5px;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.event-full-card.event-showcase-card .showcase-meta-item i {
+  color: #ff5a8d;
+  font-size: 15px;
+}
+
+.event-full-card.event-showcase-card .showcase-meta-item strong {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.event-full-card.event-showcase-card .event-action-btn {
+  margin-top: 10px;
+  border-radius: 13px;
+  padding: 12px 20px;
+  justify-content: space-between;
+}
+
+.event-full-card.event-showcase-card .event-action-btn i {
+  transition: transform 0.3s ease;
+}
+
+.event-full-card.event-showcase-card:hover .event-action-btn i {
+  transform: translate(3px, -2px);
+}
+
+@media only screen and (max-width: 575px) {
+  .event-full-card.event-showcase-card {
+    min-height: 455px;
+  }
+
+  .event-full-card.event-showcase-card .event-showcase-body {
+    padding: 18px 20px 20px;
+  }
+}
+
 /* ==========================================================================
    Corporate Action Buttons (Primary & Secondary CTA)
    ========================================================================== */
